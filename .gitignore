@@ -15,9 +15,6 @@ venv/
 static/uploads/*
 !static/uploads/.gitkeep
 
-# IDE / tooling
-.screenshots/
-
 # OS files
 .DS_Store
 Thumbs.db

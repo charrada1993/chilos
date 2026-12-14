@@ -1,0 +1,32 @@
+# Render Blueprint — CHILO'S Monastir Smart Menu
+# Déploiement : Render > New + > Blueprint > sélectionner ce dépôt.
+# Docs : https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: chilos-smart-menu
+    runtime: python
+    plan: free
+    region: frankfurt
+    branch: main
+    autoDeploy: true
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.6"
+      - key: FLASK_DEBUG
+        value: "0"
+      # Clé de session : générée automatiquement, jamais exposée dans le dépôt.
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      # À saisir dans le tableau de bord Render (jamais commité).
+      - key: ADMIN_PASSWORD
+        sync: false
+      # URL publique du site, ex. https://chilos-smart-menu.onrender.com
+      # Sert à générer le QR Code.
+      - key: PUBLIC_BASE_URL
+        sync: false
