@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administration — CHILO'S</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-wrap">
+    <form class="login-card" id="loginForm" autocomplete="on">
+      <div class="login-brand">
+        <img class="login-logo" src="{{ url_for('static', filename='images/logo.svg') }}" alt="CHILO'S" width="66" height="66">
+        <h1>CHILO'S</h1>
+        <p>Espace administrateur</p>
+      </div>
+
+      <div class="field">
+        <label for="username">Nom d'utilisateur</label>
+        <input type="text" id="username" name="username" required autocomplete="username" placeholder="admin">
+      </div>
+
+      <div class="field">
+        <label for="password">Mot de passe</label>
+        <div class="password-wrap">
+          <input type="password" id="password" name="password" required autocomplete="current-password" placeholder="••••••••">
+          <button type="button" class="toggle-pwd" id="togglePwd" aria-label="Afficher le mot de passe">Voir</button>
+        </div>
+      </div>
+
+      <p class="login-error" id="loginError" role="alert" hidden></p>
+
+      <button type="submit" class="btn-block" id="loginBtn">Se connecter</button>
+
+      <a class="login-back" href="{{ url_for('index') }}">← Retour au menu</a>
+    </form>
+  </main>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>

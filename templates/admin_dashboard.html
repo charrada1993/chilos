@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0c">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Tableau de bord — CHILO'S</title>
+  <link rel="icon" href="{{ url_for('static', filename='images/favicon.svg') }}" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+<body class="admin-page">
+
+  <!-- ============================ TOPBAR ============================ -->
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <div class="admin-brand">
+        <img class="admin-logo" src="{{ url_for('static', filename='images/logo.svg') }}" alt="CHILO'S" width="38" height="38">
+        <span><strong>CHILO'S</strong><small>Administration</small></span>
+      </div>
+      <div class="admin-actions">
+        <span class="who" id="whoAmI"></span>
+        <a class="ghost-btn" href="{{ url_for('index') }}" target="_blank" rel="noopener">Voir le menu ↗</a>
+        <button class="ghost-btn danger" id="logoutBtn">Déconnexion</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================= TABS ============================= -->
+  <nav class="admin-tabs" id="adminTabs">
+    <button class="tab is-active" data-tab="products">Produits</button>
+    <button class="tab" data-tab="categories">Catégories</button>
+    <button class="tab" data-tab="restaurant">Restaurant</button>
+    <button class="tab" data-tab="qr">QR Code</button>
+    <button class="tab" data-tab="account">Mon compte</button>
+  </nav>
+
+  <main class="admin-main">
+
+    <!-- ------------------------- PRODUCTS ------------------------- -->
+    <section class="tab-panel is-active" data-panel="products">
+      <div class="panel-head">
+        <div>
+          <h2>Produits</h2>
+          <p class="panel-sub">Ajoutez, modifiez ou retirez les plats. Les changements sont visibles immédiatement.</p>
+        </div>
+        <button class="primary-btn" id="addProductBtn">+ Ajouter un produit</button>
+      </div>
+      <div class="panel-toolbar">
+        <select id="productFilter"><option value="">Toutes les catégories</option></select>
+      </div>
+      <div class="list" id="productsList"><p class="muted">Chargement…</p></div>
+    </section>
+
+    <!-- ------------------------ CATEGORIES ------------------------ -->
+    <section class="tab-panel" data-panel="categories">
+      <div class="panel-head">
+        <div>
+          <h2>Catégories</h2>
+          <p class="panel-sub">Organisez les sections du menu (Sandwichs, Plats, Boissons…).</p>
+        </div>
+        <button class="primary-btn" id="addCategoryBtn">+ Ajouter une catégorie</button>
+      </div>
+      <div class="list" id="categoriesList"><p class="muted">Chargement…</p></div>
+    </section>
+
+    <!-- ------------------------ RESTAURANT ------------------------ -->
+    <section class="tab-panel" data-panel="restaurant">
+      <div class="panel-head">
+        <div>
+          <h2>Informations du restaurant</h2>
+          <p class="panel-sub">Nom, logo, images, réseaux et textes multilingues.</p>
+        </div>
+      </div>
+      <form class="settings-form" id="settingsForm">
+        <div class="grid-2">
+          <div class="field"><label>Nom du restaurant</label><input name="restaurant_name" type="text"></div>
+          <div class="field"><label>Ville</label><input name="restaurant_city" type="text"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label>Accroche (FR)</label><input name="tagline_fr" type="text"></div>
+          <div class="field"><label>Accroche (AR)</label><input name="tagline_ar" type="text" dir="rtl"></div>
+          <div class="field"><label>Accroche (EN)</label><input name="tagline_en" type="text"></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label>Message d'accueil (FR)</label><textarea name="welcome_fr" rows="2"></textarea></div>
+          <div class="field"><label>Message d'accueil (AR)</label><textarea name="welcome_ar" rows="2" dir="rtl"></textarea></div>
+          <div class="field"><label>Message d'accueil (EN)</label><textarea name="welcome_en" rows="2"></textarea></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field"><label>Instagram</label><input name="instagram" type="url"></div>
+          <div class="field"><label>Téléphone</label><input name="phone" type="text"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>Adresse</label><input name="address" type="text"></div>
+          <div class="field"><label>Devise affichée</label><input name="currency" type="text"></div>
+        </div>
+
+        <div class="field"><label>Note de vérification (affichée aux administrateurs)</label><textarea name="verification_note" rows="2"></textarea></div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label>Logo du restaurant</label>
+            <div class="upload-row">
+              <input name="logo" type="text" placeholder="/static/uploads/… ou URL">
+              <label class="upload-btn">Choisir<input type="file" accept="image/*" data-upload-target="logo" hidden></label>
+            </div>
+            <img class="preview" id="logoPreview" alt="">
+          </div>
+          <div class="field">
+            <label>Image d'accueil (hero)</label>
+            <div class="upload-row">
+              <input name="hero_image" type="text" placeholder="/static/uploads/… ou URL">
+              <label class="upload-btn">Choisir<input type="file" accept="image/*" data-upload-target="hero_image" hidden></label>
+            </div>
+            <img class="preview" id="heroPreview" alt="">
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="primary-btn">Enregistrer les informations</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ---------------------------- QR ---------------------------- -->
+    <section class="tab-panel" data-panel="qr">
+      <div class="panel-head">
+        <div>
+          <h2>QR Code du menu</h2>
+          <p class="panel-sub">Imprimez ce QR Code et placez-le sur les tables. Le client scanne et accède au menu.</p>
+        </div>
+      </div>
+      <div class="qr-layout">
+        <div class="qr-card">
+          <img id="qrImage" src="{{ url_for('static', filename='images/chilos_qr.png') }}" alt="QR Code du menu">
+          <div class="qr-actions">
+            <a class="primary-btn" id="qrDownload" href="{{ url_for('static', filename='images/chilos_qr.png') }}" download="chilos_qr.png">Télécharger PNG</a>
+            <button class="ghost-btn" id="qrPrint">Imprimer</button>
+          </div>
+        </div>
+        <div class="qr-form">
+          <div class="field">
+            <label>URL publique du menu</label>
+            <input id="qrUrlInput" type="url" placeholder="https://…">
+            <p class="hint">Doit pointer vers l'adresse définitive du site (par ex. votre domaine ou hébergement).</p>
+          </div>
+          <button class="primary-btn" id="qrRegenerate">Régénérer le QR Code</button>
+        </div>
+      </div>
+
+      <!-- Printable table tent (hidden until print) -->
+      <div class="print-sheet" id="printSheet">
+        <div class="print-inner">
+          <p class="print-script">CHILO'S</p>
+          <p class="print-sub">MONASTIR • SAVEURS ORIENTALES</p>
+          <img id="printQr" src="{{ url_for('static', filename='images/chilos_qr.png') }}" alt="QR">
+          <p class="print-cta">Scannez pour découvrir notre menu</p>
+          <p class="print-cta-en">Scan to discover our menu</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- -------------------------- ACCOUNT ------------------------- -->
+    <section class="tab-panel" data-panel="account">
+      <div class="panel-head">
+        <div>
+          <h2>Mon compte</h2>
+          <p class="panel-sub">Modifiez le mot de passe administrateur.</p>
+        </div>
+      </div>
+      <form class="settings-form narrow" id="passwordForm">
+        <div class="field"><label>Mot de passe actuel</label><input name="current_password" type="password" required></div>
+        <div class="field"><label>Nouveau mot de passe (8 caractères min.)</label><input name="new_password" type="password" required minlength="8"></div>
+        <div class="field"><label>Confirmer le nouveau mot de passe</label><input name="confirm_password" type="password" required minlength="8"></div>
+        <div class="form-actions"><button type="submit" class="primary-btn">Mettre à jour</button></div>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- ======================== PRODUCT MODAL ======================== -->
+  <div class="modal" id="productModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="productModalTitle">Ajouter un produit</h3>
+        <button class="modal-x" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <form id="productForm" class="modal-body">
+        <input type="hidden" name="id">
+
+        <div class="field">
+          <label>Catégorie *</label>
+          <select name="category_id" id="productCategory" required></select>
+        </div>
+
+        <div class="grid-3">
+          <div class="field"><label>Nom (FR) *</label><input name="name_fr" type="text" required></div>
+          <div class="field"><label>Nom (AR)</label><input name="name_ar" type="text" dir="rtl"></div>
+          <div class="field"><label>Nom (EN)</label><input name="name_en" type="text"></div>
+        </div>
+
+        <div class="field"><label>Prix (DT) *</label><input name="price" type="number" step="0.001" min="0" required></div>
+
+        <div class="grid-3">
+          <div class="field"><label>Description (FR)</label><textarea name="description_fr" rows="2"></textarea></div>
+          <div class="field"><label>Description (AR)</label><textarea name="description_ar" rows="2" dir="rtl"></textarea></div>
+          <div class="field"><label>Description (EN)</label><textarea name="description_en" rows="2"></textarea></div>
+        </div>
+
+        <div class="field">
+          <label>Photo du plat</label>
+          <div class="upload-row">
+            <input name="image" type="text" placeholder="/static/uploads/… ou URL">
+            <label class="upload-btn">Choisir<input type="file" accept="image/*" data-upload-target="image" hidden></label>
+          </div>
+          <img class="preview" id="productPreview" alt="">
+        </div>
+
+        <div class="checks">
+          <label class="check"><input type="checkbox" name="available" checked> Disponible</label>
+          <label class="check"><input type="checkbox" name="uncertain"> À vérifier (donnée incertaine)</label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" data-close>Annuler</button>
+          <button type="submit" class="primary-btn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================= CATEGORY MODAL ======================= -->
+  <div class="modal" id="categoryModal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-card narrow">
+      <div class="modal-head">
+        <h3 id="categoryModalTitle">Ajouter une catégorie</h3>
+        <button class="modal-x" data-close aria-label="Fermer">&times;</button>
+      </div>
+      <form id="categoryForm" class="modal-body">
+        <input type="hidden" name="id">
+        <div class="grid-3">
+          <div class="field"><label>Nom (FR) *</label><input name="name_fr" type="text" required></div>
+          <div class="field"><label>Nom (AR)</label><input name="name_ar" type="text" dir="rtl"></div>
+          <div class="field"><label>Nom (EN)</label><input name="name_en" type="text"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>Icône</label>
+            <select name="icon">
+              <option value="sandwich">Sandwich</option>
+              <option value="plate">Assiette</option>
+              <option value="skewer">Brochette</option>
+              <option value="cheese">Fromage</option>
+              <option value="drink">Boisson</option>
+              <option value="menu">Générique</option>
+            </select>
+          </div>
+          <div class="field"><label>Ordre d'affichage</label><input name="sort_order" type="number" min="0" value="0"></div>
+        </div>
+        <label class="check"><input type="checkbox" name="needs_verification"> Contenu à vérifier</label>
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" data-close>Annuler</button>
+          <button type="submit" class="primary-btn">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="{{ url_for('static', filename='js/admin.js') }}"></script>
+</body>
+</html>
